@@ -34,6 +34,7 @@ def main():
         (root/'settings').mkdir();(root/'settings/keep.json').write_text('{"preserved":true}')
         return product,c
     def cli(product,*command,env=None,timeout=120):
+        if env is None:env=dict(os.environ,SHOPCOLLECTOR_LAUNCH_ARGS=json.dumps(['--home',str(temp/'fallback-home'),'--background','--smoke-seconds','2']))
         return subprocess.run([str(product/'Updater/universal-updater.exe'),*command,'--config',str(product/'Updater/updater.config.json')],
                               env=env,capture_output=True,text=True,timeout=timeout,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
     def manifest(c):return verify_manifest((assets/'update-manifest.json').read_bytes(),(assets/'update-manifest.json.sig').read_bytes(),c)
@@ -73,14 +74,14 @@ def main():
     assert (c['root']/'data/keep.txt').read_text()=='user-owned';passed.append('preserved_install_tree_user_files')
     # Run the real packaged Tk app under the real common supervisor.
     product,c=fixture('runtime');home=temp/'runtime-home'
-    env=dict(os.environ,SHOPCOLLECTOR_LAUNCH_ARGS=json.dumps(['--home',str(home),'--background','--smoke-seconds','8']))
+    env=dict(os.environ,SHOPCOLLECTOR_LAUNCH_ARGS=json.dumps(['--home',str(home),'--background','--smoke-seconds','45']))
     process=subprocess.Popen([str(product/'Updater/universal-updater.exe'),'run','--config',str(product/'Updater/updater.config.json')],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
     deadline=time.monotonic()+40
     while not (home/'orders.sqlite3').exists() and process.poll() is None and time.monotonic()<deadline:time.sleep(.2)
     assert (home/'orders.sqlite3').exists(),'real application did not initialize'
     assert cli(product,'run').returncode==1;passed.append('second_run_blocked_during_real_app_lifetime')
     assert cli(product,'update').returncode==1;passed.append('update_blocked_during_real_app_lifetime')
-    assert process.wait(timeout=45)==0;passed.append('real_app_launch_and_supervised_clean_exit')
+    assert process.wait(timeout=90)==0;passed.append('real_app_launch_and_supervised_clean_exit')
     # Direct user EXE launches also re-enter the official run contract.
     direct_home=temp/'direct-home'
     direct=subprocess.run([str(c['root']/'ShoppingCollector.exe'),'--home',str(direct_home),'--background','--smoke-seconds','2'],timeout=30)
