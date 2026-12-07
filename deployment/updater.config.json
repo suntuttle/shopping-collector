@@ -1,0 +1,21 @@
+{
+  "$schema": "schemas/updater.config.schema.json",
+  "schemaVersion": 1,
+  "appId": "io.github.suntuttle.shopping-collector",
+  "repository": "suntuttle/shopping-collector",
+  "installDir": "../App",
+  "publicKeys": ["MAQGz3Qbiuv0ibtM83B6vX9wDxcFdcyjMe0hs/zNlTI="],
+  "preserve": ["data", "settings", "logs", "cache", "출력", "송장보관", "orders.sqlite3", "orders.sqlite3-wal", "orders.sqlite3-shm", "settings.json", "credentials.dpapi"],
+  "processes": ["ShoppingCollector.exe"],
+  "restart": ["ShoppingCollector.exe", "--updater-child"],
+  "healthCheckSeconds": 3,
+  "maxDownloadBytes": 134217728,
+  "maxExtractBytes": 268435456,
+  "maxFiles": 1000,
+  "selfUpdate": {
+    "appId": "io.github.suntuttle.universal-updater",
+    "repository": "suntuttle/UniversalUpdater",
+    "installDir": ".",
+    "publicKeys": ["nSPwJA3wNu+iHdyaCjZkvGRHgnPdkNIABHPFt9tg6KI="]
+  }
+}

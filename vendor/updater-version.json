@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "packageUrl": "https://github.com/suntuttle/UniversalUpdater/releases/download/v1.0.0/universal-updater-1.0.0-win-x64.zip",
+  "packageSha256": "070440115079c1effaebf55143b2b4e8d65952b8e41110499fb176279d3977a5",
+  "executableSha256": "6d0eee1a5a3b562a3d49de04658b5528e8400104e1904350b91df4cd32a6521e",
+  "signaturePublicKey": "nSPwJA3wNu+iHdyaCjZkvGRHgnPdkNIABHPFt9tg6KI=",
+  "sourceCommit": "33a4efa44d1bb342286f67a18419e90063fe37bd",
+  "sourceUrl": "https://api.github.com/repos/suntuttle/UniversalUpdater/zipball/33a4efa44d1bb342286f67a18419e90063fe37bd",
+  "sourceSha256": "8b3f0a96b0572f70affdd8e107f413e1889260dce9156a1661df744dd17abb34"
+}
