@@ -36,7 +36,7 @@ def main():
     def cli(product,*command,env=None,timeout=120):
         if env is None:env=dict(os.environ,SHOPCOLLECTOR_LAUNCH_ARGS=json.dumps(['--home',str(temp/'fallback-home'),'--background','--smoke-seconds','2']))
         return subprocess.run([str(product/'Updater/universal-updater.exe'),*command,'--config',str(product/'Updater/updater.config.json')],
-                              env=env,capture_output=True,text=True,timeout=timeout,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+                              env=env,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=timeout,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
     def manifest(c):return verify_manifest((assets/'update-manifest.json').read_bytes(),(assets/'update-manifest.json.sig').read_bytes(),c)
     def fetch(name):return (assets/name).read_bytes()
     product,c=fixture('local');engine=Engine(c);m=manifest(c)

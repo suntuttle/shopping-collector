@@ -49,6 +49,8 @@ Windows x64용 `ShoppingCollector-2.4.0-win-x64.zip`을 전체 압축 해제하�
 
 암호화된 PEM과 암호는 서로 다른 안전한 오프라인 매체/암호 관리자에 백업한다. 다른 PC에는 숨김 입력으로 Windows 자격 증명 저장소에 암호를 복원하고 기존 PEM을 안전하게 이관한 뒤 `tools/sign_release.py init`으로 확인한다. 키와 암호 중 한쪽만 남아 있으면 임의 교체하지 않는다. 둘 다 잃으면 기존 공개키로 서명할 수 없으므로 신뢰할 수 있는 새 설치 패키지로 키를 교체한다.
 
+권장 백업 명령은 `python tools/sign_release.py backup --backup-file D:/SecureBackup/shopping-collector.pem`이다. 새 백업 암호를 터미널 숨김 입력으로 두 번 받고 같은 개인키를 재암호화한다. 원래 자동 생성된 Vault 암호를 화면이나 파일로 내보내지 않는다. 새 배포 PC에서는 `python tools/sign_release.py restore --backup-file D:/SecureBackup/shopping-collector.pem`으로 복원한다. 숨김 입력한 암호로 백업을 해제하고 제품 공개키 일치를 확인한 뒤 새 로컬 암호/Vault 항목을 만든다. 기존 키가 있는 PC에는 덮어쓰지 않는다. 백업 암호는 별도 암호 관리자에 보관한다. 이 백업/타 PC 복원은 운영자의 암호 입력이 필요하므로 자동 검증 과정에서 실행하지 않았다.
+
 ## 한계
 
 Windows x64만 지원. 관리자 승격·네트워크 공유·공용 쓰기 가능 설치 폴더는 미지원. PowerShell과 Windows 자격 증명 저장소는 OS 기본 구성이다. Ed25519 배포 서명은 유료 Authenticode 서명과 달라 SmartScreen 경고가 완전히 없어지지는 않는다. health check는 종료 코드 기반이며 UI 멈춤·늦은 크래시를 모두 감지하지 못한다. 실제 검증 기록은 VALIDATION.md에 구분한다.

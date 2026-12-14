@@ -8,6 +8,6 @@
 - Windows x64 최초 설치 ZIP을 전체 압축 해제하고 설치.cmd를 실행하세요. 기존 주문·설정은 LocalAppData/ShoppingCollector에 유지됩니다.
 - 작업 관리 → 업데이트 확인으로 정상 종료 후 공식 업데이터가 설치·재실행합니다. docs 컴포넌트 개별 업데이트와 로컬 롤백을 지원합니다.
 
-검증: 자동 회귀 153개 통과, 기존 샘플 파일 부재 1개 건너뜀. 격리 실제 패키지의 서명·해시·잠금·실행·복구 등 11개 인수 검증 통과. 실제 사용자 DB와 쇼핑몰 API 송장 전송은 변경하지 않았습니다. 자세한 실행 계약·키 관리·검증 한계는 저장소 docs/UPDATES.md 및 docs/VALIDATION.md를 참고하세요.
+검증: 자동 회귀 153개 통과, 기존 샘플 파일 부재 1개 건너뜀. 공개 GitHub 다운로드·전체/개별 업데이트·재실행·자체 업데이트를 포함한 격리 실제 패키지 인수 검증 17개 통과. 실제 사용자 DB와 쇼핑몰 API 송장 전송은 변경하지 않았습니다. 자세한 실행 계약·키 관리·검증 한계는 저장소 docs/UPDATES.md 및 docs/VALIDATION.md를 참고하세요.
 
 최초 설치 ZIP, app.zip, docs.zip, update-manifest.json, update-manifest.json.sig, SHA256SUMS를 함께 제공합니다. 서명은 배포 무결성용 Ed25519이며 유료 Authenticode 서명과는 다릅니다.
