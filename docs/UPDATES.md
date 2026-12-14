@@ -4,7 +4,7 @@
 
 ## 최초 설치
 
-Windows x64용 `ShoppingCollector-2.4.0-win-x64.zip`을 전체 압축 해제하고 `설치.cmd`를 실행한다. 기본 위치는 `%LOCALAPPDATA%/Programs/ShoppingCollector`다. 기존 설치가 있으면 덮어쓰지 않고 중단한다. 바탕화면·시작 메뉴의 **쇼핑몰 자동수집**을 실행한다. 압축 해제 폴더의 `실행.cmd`도 같은 공식 실행 계약을 사용한다. Python과 Excel은 필요 없다.
+Windows x64용 `ShoppingCollector-2.4.1-win-x64.zip`을 전체 압축 해제하고 `설치.cmd`를 실행한다. 기본 위치는 `%LOCALAPPDATA%/Programs/ShoppingCollector`다. 기존 설치가 있으면 덮어쓰지 않고 중단한다. 바탕화면·시작 메뉴의 **쇼핑몰 자동수집**을 실행한다. 압축 해제 폴더의 `실행.cmd`도 같은 공식 실행 계약을 사용한다. Python과 Excel은 필요 없다.
 
 구조: `Updater/universal-updater.exe`, `Updater/updater.config.json`, `App/ShoppingCollector.exe`, `App/Update.ps1`, `App/docs/`. 앱과 업데이터 설치 루트는 겹치지 않는다. 업데이트 ZIP 내부 경로는 App 기준이다.
 
