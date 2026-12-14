@@ -94,7 +94,8 @@ def main():
         check=cli(product,'check');assert check.returncode==0,check.stderr
         assert json.loads(check.stdout)['version']==__version__;passed.append('github_signed_manifest_download')
         result=cli(product,'update','--restart',env=env,timeout=180);assert result.returncode==0,result.stderr
-        state=json.loads((c['root']/'.updater/state.json').read_text());assert state['sequence']==1 and set(state['components'])=={'app','docs'}
+        expected_sequence=json.loads((ROOT/'deployment/release.json').read_text())['sequence']
+        state=json.loads((c['root']/'.updater/state.json').read_text());assert state['sequence']==expected_sequence and set(state['components'])=={'app','docs'}
         assert (home/'orders.sqlite3').exists();passed.append('github_full_update_and_actual_app_restart')
         assert (c['root']/'data/keep.txt').read_text()=='user-owned';passed.append('github_update_preserves_user_files')
         assert cli(product,'rollback').returncode==0
