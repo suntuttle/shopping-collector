@@ -57,7 +57,7 @@ Windows에서 주문을 수집하여 플레이오토 업로드 엑셀을 만들�
 
 ## 실행
 
-Releases의 `ShoppingCollector-2.4.2-win-x64.zip`을 전체 압축 해제한 뒤 `설치.cmd`로 설치합니다. EXE만 분리해 실행하지 마세요. 기존 사용자 데이터는 LocalAppData/ShoppingCollector에 유지됩니다.
+Releases의 `ShoppingCollector-2.4.3-win-x64.zip`을 전체 압축 해제한 뒤 `설치.cmd`로 설치합니다. EXE만 분리해 실행하지 마세요. 기존 사용자 데이터는 LocalAppData/ShoppingCollector에 유지됩니다.
 
 v1.0.1은 네이버가 변경 주문 0건일 때 `data`를 생략하는 정상 응답을 처리합니다. 실제 저장 계정의 인증 및 최근 5분 조회로 확인했습니다. 주문이 있는 경우의 수집·출고 및 송장 전송 검증은 별도입니다.
 
