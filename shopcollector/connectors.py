@@ -5,6 +5,7 @@ import hashlib
 import hmac
 import json
 import re
+import threading
 import time
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -317,7 +318,10 @@ class Kakao(Connector):
 class Esm(Connector):
     required = (('master_id', 'ESM 마스터 ID'), ('seller_id', '판매자 ID'), ('secret_key', 'ESM Secret Key'))
     base = 'https://sa2.esmplus.com'
-    _last_list_call = 0.0
+    _order_lookup_path = '/shipping/v1/Order/RequestOrders'
+    _order_lookup_interval = 6.0
+    _order_lookup_finished = None
+    _order_lookup_lock = threading.Lock()
 
     def auth(self):
         header = {'alg': 'HS256', 'typ': 'JWT', 'kid': self.c['master_id']}
@@ -329,10 +333,36 @@ class Esm(Connector):
         return {'Authorization': 'Bearer '+body+'.'+signature}
 
     def call(self, method, path, **kwargs):
-        j = self.http.json(method, self.base+path, headers=self.auth(), **kwargs)
+        if method == 'POST' and path == self._order_lookup_path:
+            j = self._lookup_orders(**kwargs)
+        else:
+            j = self.http.json(method, self.base+path, headers=self.auth(), **kwargs)
         if str(j.get('ResultCode')) not in ('0', 'Success'):
+            if self._is_lookup_throttle(j):
+                raise ApiError('ESM 주문 조회 호출 제한 (3000): 잠시 후 다시 조회해 주세요.')
             raise ApiError('ESM 오류 코드: '+string(j.get('ResultCode', '응답 형식 확인 필요')))
         return j.get('Data')
+
+    @staticmethod
+    def _is_lookup_throttle(response):
+        return (str(response.get('ResultCode')) == '3000'
+                and re.search(r'5\s*초당\s*1\s*회', string(response.get('Message'))) is not None)
+
+    def _lookup_orders(self, **kwargs):
+        # List and detail share the same ESM endpoint and request interval.
+        with Esm._order_lookup_lock:
+            for attempt in range(2):
+                if Esm._order_lookup_finished is not None:
+                    remaining = self._order_lookup_interval - (time.monotonic() - Esm._order_lookup_finished)
+                    if remaining > 0:
+                        time.sleep(remaining)
+                try:
+                    response = self.http.json('POST', self.base+self._order_lookup_path,
+                                              headers=self.auth(), **kwargs)
+                finally:
+                    Esm._order_lookup_finished = time.monotonic()
+                if attempt == 1 or not self._is_lookup_throttle(response):
+                    return response
 
     def parse(self, j):
         options = j.get('ItemOptionSelectList') or []
@@ -356,8 +386,6 @@ class Esm(Connector):
             for status in (1, 2):
                 page = 1
                 while page <= 10000:
-                    time.sleep(max(0, 5.05 - (time.monotonic()-Esm._last_list_call)))
-                    Esm._last_list_call = time.monotonic()
                     d = self.call('POST', '/shipping/v1/Order/RequestOrders', json={
                         'siteType': 1 if self.channel == 'auction' else 2, 'orderStatus': status,
                         'requestDateType': 2, 'requestDateFrom': a.strftime('%Y-%m-%d %H:%M'),
